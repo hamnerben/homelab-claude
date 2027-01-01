@@ -13,6 +13,9 @@
 - **Lasting facts go in the shared notes** (this plugin's `notes/` folder, one fact per file, tagged
   `devices:`), not only in one computer's private memory. Commit and push them so the other computers get them.
 - **Decisions get a name and date** where the work is, e.g. `(Ben, 2026-12-31)`.
+- **Building any page or UI** (any computer): use the `homelab-editing` skill and follow
+  `~/homelab-claude/design/principles.md`. Reuse the homelab's shared pieces from `http://ben-hp-laptop/hl/`
+  instead of writing new ones.
 - **Tone:** warm, plain words, short lines; bullets and small tables over paragraphs.
 
 Which computer is which: laptop = `ben-hp-laptop` (Linux, the homelab server, hub); theater = `home-theater`
