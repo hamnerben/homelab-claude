@@ -5,4 +5,4 @@ devices: laptop
 kind: fact
 ---
 
-first line
+second line
