@@ -31,9 +31,14 @@ export const register: Register = on => {
     // the rules' own "is it filled in?" check (awk ... length ... exit, no print) stays allowed
     const lengthCheck = /\bawk\b/.test(c) && /length\(/.test(c) && !/print/.test(c)
     if (PRINTS.test(c)) return { deny: `${why} (this command would print the environment or a config with secrets)` }
-    const cmds = c.split(/[;&|()\n]|\$\(|`/).map(seg => seg.trim().replace(/^(sudo|env\s+\S+=\S+|command|exec|time)\s+/, '').split(/\s+/)[0]?.toLowerCase().replace(/^.*[\\/]/, '') || '')
-    const reads = cmds.some(w => READERS.has(w)) || /<\s*\S*(\.env|token|credentials)/i.test(c)
-    if (!lengthCheck && reads && SECRET_WORD.test(c)) return { deny: `${why} (this command reads a secret file)` }
+    // a part of the command (split at ; & | ( ) newlines) that starts with a reader and names a secret file;
+    // judging each part alone keeps "... token ... | tail" from counting (false alarm, 2027-01-01)
+    const reads = c.split(/[;&|()\n]|\$\(|`/).some(seg => {
+      const part = seg.trim().replace(/^['"]+/, '').replace(/^(sudo|env\s+\S+=\S+|command|exec|time)\s+/, '')
+      const word = (part.split(/\s+/)[0] || '').toLowerCase().replace(/^.*[\\/]/, '')
+      return READERS.has(word) && SECRET_WORD.test(part)
+    }) || /<\s*\S*(\.env|[\\/]token\b|credentials)/i.test(c)
+    if (!lengthCheck && reads) return { deny: `${why} (this command reads a secret file)` }
     return next(e)
   }).catch(($, e, next) => (next.called ? next(e) : { deny: 'homelab-claude: its secrets guard failed, so the call was stopped.' }))
 }
