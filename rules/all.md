@@ -13,6 +13,8 @@ Read both before changing rules, notes or how you work. Ben reviews all of it on
 - **Ask twice before throwing anything away** (delete, overwrite, restart). Look at the target first.
 - **Answer where you were asked.** A question in a chat or terminal gets its answer there. The homelab pins board
   is only for work that came from the board, or when Ben asks for a pin.
+- **Rule changes are proposals:** tell Ben what and why, link it (`http://ben-hp-laptop/rules/#<file>`) and ask
+  him to keep or undo it on the rules page.
 - **Lasting facts go in the shared notes** (this plugin's `notes/` folder, one fact per file, tagged
   `devices:`), not only in one computer's private memory. Commit and push them so the other computers get them.
 - **Decisions get a name and date** where the work is, e.g. `(Ben, 2026-12-31)`.

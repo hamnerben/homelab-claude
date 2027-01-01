@@ -47,15 +47,18 @@ and an undo. The theater has no git: the laptop copies the repo there (`tools/pu
 - A fact that will matter again, to any computer: a shared note (one file in `notes/`, frontmatter `name`,
   `description`, `devices`, `kind`), then `python3 tools/build-index.py`, commit, push (and copy to the theater).
 - Something only for this session or this week: private memory is fine.
-- A new or changed rule: make it in `rules/` (or `principles.md` for a big one), commit with a clear reason, and
-  mention it in your answer. No approval needed first: Ben reviews it on the rules page and keeps or undoes it.
+- A new or changed rule is a proposal to Ben: write it in `rules/` (or `principles.md` for a big one), commit
+  with a clear reason, then tell him in your answer what changed and why, with the link
+  (`http://ben-hp-laptop/rules/#rules/all.md`, the file's path after the `#`), and ask him to keep or undo it.
+  It waits for him on the rules page until he does. Shared notes (facts) need no ask, but list them in your
+  answer too.
 - A new kind of file, folder or system in this repo: add it to the table above in the same change, so the page
   and this file stay the full picture.
 
 ## Keeping it small (Ben stays in touch)
 
 - Every change to rules, notes, skills or this file shows on the rules page as "changed since you last reviewed"
-  until Ben marks it reviewed or undoes it.
+  until Ben keeps it ("reviewed") or undoes it ("undo" puts back the text he last reviewed).
 - Once a month: look for notes that are stale, wrong or duplicated; move private memory worth keeping into shared
   notes; propose merges. Fewer, clearer rules beat more.
 

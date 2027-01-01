@@ -74,8 +74,9 @@ comment or doc it affects. Docs are updated in the same change as the code.
 
 The homelab must never grow past what Ben can see and understand. Every rule, note and process that guides the
 agents is written in plain words in one place (this repo) and shown on one page, the rules page
-(`http://ben-hp-laptop/rules/`), where Ben can read, change and review all of it. Agents may add and change rules
-and notes as they work; each change shows on the page as "changed since you last reviewed" until Ben marks it
-reviewed, or undoes it. Fewer, clearer rules beat more of them: merge or drop before adding. (Ben, 2027-01-01;
-no approval needed up front, review after: Ben, 2027-01-01.)
+(`http://ben-hp-laptop/rules/`), where Ben can read, change and review all of it. An agent that adds or changes a
+rule proposes it: it writes the change, tells Ben in its answer what and why, gives him the link to it
+(`http://ben-hp-laptop/rules/#<file>`), and asks him to keep or undo it. Until Ben acknowledges it on the page
+(keep = "reviewed", or "undo"), the change shows as waiting for him. Fewer, clearer rules beat more of them:
+merge or drop before adding. (Ben, 2027-01-01.)
 **Why:** entropy creeps in one small change at a time; if Ben loses track, he can no longer steer it.
