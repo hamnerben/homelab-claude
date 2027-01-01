@@ -46,10 +46,15 @@ Homepage side (`~/homelab/homepage`, served to every page by nginx):
   (mther / clean / linux / aero / bmo and their variants; bmo's face on the chat page is `HLFx.drawing("face")` from fx.js; clicking the skin that's on again cycles its variants), the skin
   picker and A- / A+, shared by `/claude/` (system prompt) and `/claude/chat/`. The chat page itself is shared too: another
   box serves it with `window.HL_CHAT` set first (host, back link, parts to hide, its own quick replies, picture upload);
-  the Pi's Claude page (~/nfc-media-box/claudebox, copied by its `scripts/sync-shared.sh`) does that. Keys `hl-mther-voice|variant|size`. The skin and the dashboard
+  the Pi's Claude page (~/nfc-media-box/claudebox, copied by its `scripts/sync-shared.sh`) does that. Keys `hl-mther-voice|variant|size`; each chat's skin is also kept on the laptop (claude-resume `/claude/skins`, data/skins.json) so every device shows a chat in the same skin and a pick on one device reaches the others within 5 s (Ben, 2027-01-01). The skin and the dashboard
   theme follow each other (claude-skins.js `THEME_SKIN`: aero / aero-dark / aero-orbs / robot have twins; other themes = dark aero, no "clean" skin; mther and linux are chat-only).
 - **Page up / down buttons**: `homepage/shared/page-jump.js` + `page-jump.css` at `/hl/` (`HLJump.mount({scroller})`):
   the big right-edge scroll buttons (65% of a screen per press) on the pins board and the claude chat log; skins recolor via `--j-*`.
+- **TV remote**: `homepage/shared/tvnav.js` at `/hl/tvnav.js` (`HLTv`): arrows go to the nearest button / link on screen,
+  OK presses it, Back (Esc, BrowserBack, GoBack) closes what's open or goes to the page's home spot, page / channel keys
+  scroll the main list, up / down past the edge scrolls it, menu key opens settings; bright ring (`--tv-ring`) while a
+  remote is in use. `HLTv.mount({items, scroller, home, back, menu})` on /claude/chat/ (made for baby mode, Ben
+  2027-01-01); the dashboard's card-to-card arrows use its `HLTv.nearest`. Any page for the TV should mount it.
 - **Music player**: `homepage/shared/music.js` at `/hl/music.js` (`HLMusic.mount(button)`): a small per-device player of the
   game room's playlists (`gameroom/cards/playlists.json`, artists and/or albums; API `/poker-api/music/playlists|list|stream`).
   Panel reuses the look panel's `.hl-look` box; styles `config/custom.css` "MUSIC PLAYER". Dashboard top bar: note button. Also on the claude chat page (its own button, `.mus`, by the title).
