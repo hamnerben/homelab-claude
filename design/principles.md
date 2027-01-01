@@ -57,15 +57,25 @@ Each home-made service is a small program with its own system account that can o
 over build steps and frameworks where that's enough.
 **Why:** a bug in one service can't reach the rest; anything can be read and fixed without a toolchain.
 
-## 7. The board is where work and talk happen
+## 7. Answer where you were asked
 
-Asks come from the pins board ("homelab kanban"); answers and questions go back on the board, because Ben reads
-the board, not terminals or chat logs. Anything crucial (a decision, a step for Ben, a failure) must end up on a
-pin.
-**Why:** Ben works from his phone and the TV; output elsewhere goes unseen.
+A question in a chat or terminal gets its answer there. Asks that come from the pins board ("homelab kanban") get
+their answers and questions on the board, because Ben reads the board for that work. Don't copy chat answers onto
+pins unless Ben asks for a pin. (Ben, 2026-12-31: "i dont want you to use them for everything like this".)
+**Why:** Ben reads each conversation where he started it; extra pins are noise he has to clear.
 
 ## 8. Decisions are written down where the work is
 
 When Ben decides something, note it with his name and the date, e.g. `(Ben, 2026-12-05)`, in the plan, code
 comment or doc it affects. Docs are updated in the same change as the code.
 **Why:** the next person or tool needs to know why it is this way, not just that it is.
+
+## 9. Ben stays in touch with his homelab
+
+The homelab must never grow past what Ben can see and understand. Every rule, note and process that guides the
+agents is written in plain words in one place (this repo) and shown on one page, the rules page
+(`http://ben-hp-laptop/rules/`), where Ben can read, change and review all of it. Agents don't invent new rules,
+layers or systems without saying so; when they change a rule or note, the page shows it as "changed since you
+last reviewed" until Ben marks it reviewed. Fewer, clearer rules beat more of them: merge or drop before adding.
+(Ben, 2027-01-01.)
+**Why:** entropy creeps in one small change at a time; if Ben loses track, he can no longer steer it.

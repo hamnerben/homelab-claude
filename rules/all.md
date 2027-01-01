@@ -1,5 +1,8 @@
 ## Rules for every computer (Ben's)
 
+The big rules: `~/homelab-claude/design/principles.md`. How agents work here: `~/homelab-claude/design/agents.md`.
+Read both before changing rules, notes or how you work. Ben reviews all of it on http://ben-hp-laptop/rules/.
+
 - **Secrets never pass through an AI.** Keys, tokens and passwords live in files (`chmod 600` on Linux, gitignored)
   that Ben fills in himself. Never print, read or search them; use them by reference only
   (`set -a; . ./file.env; set +a; tool --key="$KEY"`). To check one is filled in, test without printing
