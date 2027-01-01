@@ -19,3 +19,4 @@ One fact per file in ~/homelab-claude/notes/. Read a note when it is relevant; t
 - notes/pins-api-from-laptop.md: From the laptop shell, reach the pins/ha-api at http://ben-hp-laptop.tail208b60.ts.net, not http://ben-hp-laptop (resolves to 127.0.1.1, nothing listens)
 - notes/red-string-mapping-tool.md: When Ben must say how two sets of things relate (themes to skins etc.), make a red string map instead of asking in text
 - notes/the-pi-is-mediabox.md: "the pi" = Raspberry Pi 4 "mediabox" (ssh mediabox = media@ over Tailscale), not the HP laptop; its "phone hub" is cardbox; architecture in /srv/README.md on it
+- notes/zz-undo-test.md: temporary test
