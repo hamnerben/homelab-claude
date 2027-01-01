@@ -1,0 +1,6 @@
+{
+  "_about": "hostname (lowercase) -> device name used in rules/<device>.md and notes' devices: tags. HOMELAB_DEVICE in the environment overrides.",
+  "ben-hp-laptop": "laptop",
+  "home-theater": "theater",
+  "ben-machine": "main"
+}
