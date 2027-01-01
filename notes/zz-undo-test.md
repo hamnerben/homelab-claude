@@ -6,3 +6,5 @@ kind: fact
 ---
 
 first text
+
+agent added this line
